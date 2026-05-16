@@ -1,0 +1,354 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #050508;
+  --foreground: #a0a0a0;
+  --card: #0a0a10;
+  --card-foreground: #a0a0a0;
+  --popover: #0a0a10;
+  --popover-foreground: #a0a0a0;
+  --primary: #00ff88;
+  --primary-foreground: #050508;
+  --secondary: #1a1a25;
+  --secondary-foreground: #a0a0a0;
+  --muted: #12121a;
+  --muted-foreground: #606070;
+  --accent: #8b5cf6;
+  --accent-foreground: #050508;
+  --destructive: #ff3366;
+  --destructive-foreground: #ffffff;
+  --border: #1f1f2e;
+  --input: #12121a;
+  --ring: #8b5cf6;
+  --chart-1: #00ff88;
+  --chart-2: #8b5cf6;
+  --chart-3: #00d4ff;
+  --chart-4: #ff3366;
+  --chart-5: #ffaa00;
+  --radius: 0.25rem;
+  --sidebar: #0a0a10;
+  --sidebar-foreground: #a0a0a0;
+  --sidebar-primary: #00ff88;
+  --sidebar-primary-foreground: #050508;
+  --sidebar-accent: #1a1a25;
+  --sidebar-accent-foreground: #a0a0a0;
+  --sidebar-border: #1f1f2e;
+  --sidebar-ring: #8b5cf6;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Noise overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* VHS scanlines */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1) 0px,
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+}
+
+/* Glitch title animation */
+@keyframes glitch {
+  0% {
+    text-shadow: 
+      2px 0 #ff3366,
+      -2px 0 #00ffff;
+  }
+  20% {
+    text-shadow: 
+      -2px 0 #ff3366,
+      2px 0 #00ffff;
+  }
+  40% {
+    text-shadow: 
+      2px 2px #ff3366,
+      -2px -2px #00ffff;
+  }
+  60% {
+    text-shadow: 
+      0 0 #ff3366,
+      0 0 #00ffff;
+  }
+  80% {
+    text-shadow: 
+      -2px 0 #ff3366,
+      2px 0 #00ffff;
+  }
+  100% {
+    text-shadow: 
+      2px 0 #ff3366,
+      -2px 0 #00ffff;
+  }
+}
+
+.glitch-text {
+  animation: glitch 3s infinite;
+}
+
+/* Flicker animation */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+  97% { opacity: 0.9; }
+  98% { opacity: 1; }
+}
+
+.flicker {
+  animation: flicker 4s infinite;
+}
+
+/* Typing cursor blink */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s infinite;
+}
+
+/* Typewriter effect */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Subtle page flicker */
+@keyframes page-flicker {
+  0%, 100% { filter: brightness(1); }
+  96% { filter: brightness(1); }
+  97% { filter: brightness(0.95); }
+  98% { filter: brightness(1.02); }
+  99% { filter: brightness(0.98); }
+}
+
+.page-flicker {
+  animation: page-flicker 8s infinite;
+}
+
+/* Photo scatter animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--rotation)); }
+  50% { transform: translateY(-5px) rotate(calc(var(--rotation) + 1deg)); }
+}
+
+.float-photo {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Bird pecking animations */
+@keyframes peck-left {
+  0%, 100% { 
+    transform: translateX(0) rotate(0deg); 
+  }
+  30% { 
+    transform: translateX(8px) rotate(15deg); 
+  }
+  50% { 
+    transform: translateX(12px) rotate(25deg); 
+  }
+  70% { 
+    transform: translateX(8px) rotate(15deg); 
+  }
+}
+
+@keyframes peck-right {
+  0%, 100% { 
+    transform: translateX(0) rotate(0deg); 
+  }
+  30% { 
+    transform: translateX(-8px) rotate(-15deg); 
+  }
+  50% { 
+    transform: translateX(-12px) rotate(-25deg); 
+  }
+  70% { 
+    transform: translateX(-8px) rotate(-15deg); 
+  }
+}
+
+@keyframes wing-flap {
+  0%, 100% { 
+    transform: scaleY(1) rotate(0deg); 
+  }
+  50% { 
+    transform: scaleY(0.7) rotate(-10deg); 
+  }
+}
+
+/* Bird fly away animations - each bird flies opposite to where it's looking */
+@keyframes fly-left {
+  0% { 
+    transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translateX(-20px) translateY(-15px) rotate(-20deg) scale(1.1);
+    opacity: 1;
+  }
+  40% {
+    transform: translateX(-60px) translateY(-40px) rotate(-15deg) scale(1);
+    opacity: 1;
+  }
+  60% {
+    transform: translateX(-120px) translateY(-70px) rotate(-25deg) scale(0.9);
+    opacity: 0.8;
+  }
+  80% {
+    transform: translateX(-200px) translateY(-100px) rotate(-20deg) scale(0.7);
+    opacity: 0.5;
+  }
+  100% { 
+    transform: translateX(-300px) translateY(-150px) rotate(-30deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes fly-right {
+  0% { 
+    transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translateX(20px) translateY(-15px) rotate(20deg) scale(1.1);
+    opacity: 1;
+  }
+  40% {
+    transform: translateX(60px) translateY(-40px) rotate(15deg) scale(1);
+    opacity: 1;
+  }
+  60% {
+    transform: translateX(120px) translateY(-70px) rotate(25deg) scale(0.9);
+    opacity: 0.8;
+  }
+  80% {
+    transform: translateX(200px) translateY(-100px) rotate(20deg) scale(0.7);
+    opacity: 0.5;
+  }
+  100% { 
+    transform: translateX(300px) translateY(-150px) rotate(30deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Star twinkle animation */
+@keyframes twinkle {
+  0%, 100% { 
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
